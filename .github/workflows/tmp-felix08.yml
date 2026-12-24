@@ -1,0 +1,32 @@
+name: tmp felix 0.8
+on:
+  push:
+    branches: [felix/bump-0.8.0]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Lockfile
+        run: npm install felix-gateway-client@0.11.0 --save-exact -w @felix-canvas/web --package-lock-only --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lock
+          path: |
+            package-lock.json
+            web/package.json
+      - name: Why the control plane is unhealthy
+        working-directory: deploy/compose
+        run: |
+          docker compose up -d controlplane
+          sleep 40
+          docker compose exec -T controlplane wget -S -O- http://127.0.0.1:8080/ready || true
+          docker compose exec -T controlplane wget -S -O- http://127.0.0.1:8443/v1/system/ready || true
+          docker inspect felix-canvas-controlplane-1 --format '{{json .State.Health}}'
+          docker compose logs controlplane | tail -30
