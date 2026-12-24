@@ -8,7 +8,7 @@ name: felix-canvas
 
 services:
   controlplane:
-    image: ghcr.io/getfelix/felix-controlplane:${FELIX_VERSION:-0.7.2}
+    image: ghcr.io/getfelix/felix-controlplane:${FELIX_VERSION:-0.8.1}
     environment:
       # The metadata lives in the control plane's own Raft log, so there is
       # no database beside Felix. One member is a group of one.
@@ -117,14 +117,16 @@ services:
         condition: service_completed_successfully
 
   broker:
-    image: ghcr.io/getfelix/felix-broker:${FELIX_VERSION:-0.7.2}
+    image: ghcr.io/getfelix/felix-broker:${FELIX_VERSION:-0.8.1}
     environment:
       FELIX_CONTROLPLANE_URL: http://controlplane:8443
       FELIX_NODE_TOKEN_FILE: /tokens/node.token
       # The broker renews its own token and writes the replacement refresh
       # token back, so /tokens is writable.
       FELIX_NODE_REFRESH_TOKEN_FILE: /tokens/node-refresh-1.token
-      FELIX_DURABLE_STORAGE_DIR: /var/lib/felix
+      # Not /var/lib/felix itself: the 0.8.1 image has shell files there, which
+      # Docker copies into a new volume and the broker takes for old data.
+      FELIX_DURABLE_STORAGE_DIR: /var/lib/felix/data
       # Each log a room writes to (its op stream, caches and group state)
       # reserves a whole segment on disk up front, and the default is 256 MiB.
       FELIX_DURABLE_SEGMENT_BYTES: ${FELIX_SEGMENT_BYTES:-16777216}
