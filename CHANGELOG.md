@@ -11,6 +11,12 @@ version it was tested against.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
+### Changed
+- Moving from 0.7 keeps no drawings or rooms: Felix 0.8 cannot read them, so start on empty volumes ([self-hosting](docs/self-hosting.md#from-felix-07-to-08)).
+- The install, the dev stack and CI run Felix 0.8.1, and the snapshotter uses `felix-client` 0.8.1. The gateway is felix-gateway 0.11.1 and the page uses `felix-gateway-client` 0.11.1. It needs a Felix 0.8 broker and control plane.
+
 ## [0.5.0] - 2026-11-19
 
 ### Added
