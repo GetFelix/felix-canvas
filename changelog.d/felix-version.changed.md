@@ -1,1 +1,2 @@
-- The install, the dev stack and CI run Felix 0.8.0, and the snapshotter uses `felix-client` 0.8.0.
+- The install, the dev stack and CI run Felix 0.8.0, and the snapshotter uses `felix-client` 0.8.0. The gateway is felix-gateway 0.11.0 and the page uses `felix-gateway-client` 0.11.0. It needs a Felix 0.8 broker and control plane.
+- Moving from 0.7 keeps no drawings or rooms: Felix 0.8 cannot read them, so start on empty volumes ([self-hosting](docs/self-hosting.md#from-felix-07-to-08)).
