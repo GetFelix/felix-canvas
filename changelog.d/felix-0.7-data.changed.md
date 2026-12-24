@@ -1,0 +1,1 @@
+- Moving from 0.7 keeps no drawings or rooms: Felix 0.8 cannot read them, so start on empty volumes ([self-hosting](docs/self-hosting.md#from-felix-07-to-08)).
